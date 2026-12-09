@@ -1,0 +1,27 @@
+
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
+
+const app = express();
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Route utama untuk mengecek server
+app.get("/", (req, res) => {
+    res.json({
+        success: true,
+        message: "Server LaporWarga berhasil dijalankan!"
+    });
+});
+
+// Port server
+const PORT = process.env.PORT || 3000;
+
+// Menjalankan server
+app.listen(PORT, () => {
+    console.log(`Server LaporWarga berjalan di http://localhost:${PORT}`);
+});
