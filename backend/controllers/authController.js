@@ -175,3 +175,49 @@ exports.login = async (req, res) => {
         });
     }
 };
+// MENGAMBIL PROFIL PENGGUNA YANG SEDANG LOGIN
+exports.getProfile = async (req, res) => {
+    try {
+        // Mengambil ID pengguna dari token JWT
+        const userId = req.user.id_user;
+
+        // Mengambil data pengguna dari database
+        const [users] = await db.execute(
+            `SELECT
+                id_user,
+                nama,
+                jenis_kelamin,
+                email,
+                no_hp,
+                alamat,
+                role,
+                created_at
+            FROM users
+            WHERE id_user = ?`,
+            [userId]
+        );
+
+        // Memeriksa apakah pengguna masih terdaftar
+        if (users.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Data pengguna tidak ditemukan."
+            });
+        }
+
+        // Mengirim data profil
+        return res.status(200).json({
+            success: true,
+            message: "Profil berhasil diambil.",
+            data: users[0]
+        });
+
+    } catch (error) {
+        console.error("Get profile error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Terjadi kesalahan pada server."
+        });
+    }
+};
