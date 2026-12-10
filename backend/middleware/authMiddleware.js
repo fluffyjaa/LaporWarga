@@ -1,8 +1,9 @@
 
 const jwt = require("jsonwebtoken");
+const { db } = require("../config/database");
 
 // Middleware untuk memverifikasi JWT
-const verifyToken = (req, res, next) => {
+const verifyToken = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
@@ -22,12 +23,43 @@ const verifyToken = (req, res, next) => {
             process.env.JWT_SECRET
         );
 
-        // Menyimpan identitas pengguna
-        req.user = decoded;
+        // Memeriksa pengguna di database
+        const [users] = await db.query(
+            `SELECT id_user, role, status_akun
+             FROM users
+             WHERE id_user = ?`,
+            [decoded.id_user]
+        );
+
+        // Memastikan pengguna masih terdaftar
+        if (users.length === 0) {
+            return res.status(401).json({
+                success: false,
+                message: "Akun pengguna tidak ditemukan."
+            });
+        }
+
+        const user = users[0];
+
+        // Memastikan akun masih aktif
+        if (user.status_akun !== "aktif") {
+            return res.status(403).json({
+                success: false,
+                message: "Akun kamu tidak aktif. Silakan hubungi Admin RT."
+            });
+        }
+
+        // Menggunakan role terbaru dari database
+        req.user = {
+            id_user: user.id_user,
+            role: user.role
+        };
 
         next();
 
     } catch (error) {
+        console.error("Auth Middleware Error:", error);
+
         return res.status(401).json({
             success: false,
             message: "Token tidak valid atau sudah kedaluwarsa."
