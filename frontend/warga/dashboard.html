@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Warga - LaporWarga</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>LaporWarga</h2>
+                <p>Pelayanan Masyarakat</p>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html" class="menu-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="buat-laporan.html" class="menu-link">
+                    <span>＋</span> Buat Laporan
+                </a>
+
+                <a href="riwayat-laporan.html" class="menu-link">
+                    <span>▤</span> Riwayat Laporan
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutBtn" class="logout-btn">
+                    Keluar
+                </button>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard Warga</h1>
+                    <p>Selamat datang di layanan pengaduan lingkungan.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-icon">W</div>
+                    <div>
+                        <strong>Warga</strong>
+                        <small>Pengguna</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SAPAAN -->
+            <section class="welcome-card">
+                <div>
+                    <h2>Halo, Warga! 👋</h2>
+                    <p>
+                        Ada masalah di lingkungan sekitar?
+                        Laporkan kepada kami agar segera ditindaklanjuti.
+                    </p>
+
+                    <a href="buat-laporan.html" class="primary-btn">
+                        + Buat Laporan
+                    </a>
+                </div>
+            </section>
+
+            <!-- STATISTIK -->
+            <section class="statistics">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <div>
+                        <p>Total Laporan</p>
+                        <h2 id="totalLaporan">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <div>
+                        <p>Menunggu</p>
+                        <h2 id="menungguLaporan">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">⚙</div>
+                    <div>
+                        <p>Diproses</p>
+                        <h2 id="diprosesLaporan">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Selesai</p>
+                        <h2 id="selesaiLaporan">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- DAFTAR LAPORAN -->
+            <section class="report-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Laporan Terbaru</h2>
+                        <p>Daftar laporan yang telah kamu buat.</p>
+                    </div>
+
+                    <a href="riwayat-laporan.html" class="secondary-btn">
+                        Lihat Semua
+                    </a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Judul Laporan</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTable">
+                            <!-- Data laporan dimasukkan oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/warga-dashboard.js"></script>
+
+</body>
+</html>

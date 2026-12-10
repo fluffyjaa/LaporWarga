@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - LaporWarga</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="auth-page">
+
+    <div class="auth-card register-card">
+        <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+
+        <h1>Buat Akun Baru</h1>
+        <p>Daftar untuk mulai menggunakan LaporWarga.</p>
+
+        <form id="registerForm">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Masukkan email aktif" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Minimal 8 karakter" minlength="8" required>
+
+            <label for="jenisKelamin">Jenis Kelamin</label>
+            <select id="jenisKelamin" required>
+                <option value="">-- Pilih jenis kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select>
+
+            <label for="noHp">Nomor HP</label>
+            <input type="tel" id="noHp" placeholder="Contoh: 081234567890" required>
+
+            <label for="alamat">Alamat</label>
+            <textarea id="alamat" placeholder="Masukkan alamat lengkap" rows="3" required></textarea>
+
+            <label for="role">Daftar Sebagai</label>
+            <select id="role" required>
+                <option value="warga" selected>Warga</option>
+            </select>>
+                <option value="warga">Warga</option>
+                <option value="admin">Admin RT</option>
+                <option value="petugas">Petugas Lingkungan</option>
+            </select>
+
+            <button type="submit">Daftar Sekarang</button>
+        </form>
+
+        <p class="auth-switch">
+            Sudah punya akun?
+            <a href="login.html">Masuk di sini</a>
+        </p>
+    </div>
+
+    <script src="js/register.js"></script>
+</body>
+</html>
